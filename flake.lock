@@ -110,11 +110,11 @@
     "zsh-prompt": {
       "flake": false,
       "locked": {
-        "lastModified": 1795296110,
-        "narHash": "sha256-dpGdELufam6w8M/PUqU28ZnAUZq4PaUQHMmZChS5qS4=",
+        "lastModified": 1795331399,
+        "narHash": "sha256-2LVxJkm1M0RdSUvZfv69ufQgjNvQnCDDzZ1IchSkSDI=",
         "owner": "EskelinenAntti",
         "repo": "zsh-prompt",
-        "rev": "0088176d5dd1f9180fd90bac72b44454e4a9312a",
+        "rev": "a05d67e53809f945e144dbb5a00020e1ea145a05",
         "type": "github"
       },
       "original": {
