@@ -32,6 +32,7 @@
       ignoreDups = true;
       ignoreSpace = true;
       saveNoDups = true;
+      append = true;
       share = false;
     };
 
