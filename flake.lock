@@ -86,7 +86,24 @@
         "home-manager": "home-manager",
         "neovim-configuration": "neovim-configuration",
         "nixpkgs": "nixpkgs",
-        "rex": "rex"
+        "rex": "rex",
+        "zsh-prompt": "zsh-prompt"
+      }
+    },
+    "zsh-prompt": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795296110,
+        "narHash": "sha256-dpGdELufam6w8M/PUqU28ZnAUZq4PaUQHMmZChS5qS4=",
+        "owner": "EskelinenAntti",
+        "repo": "zsh-prompt",
+        "rev": "0088176d5dd1f9180fd90bac72b44454e4a9312a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "EskelinenAntti",
+        "repo": "zsh-prompt",
+        "type": "github"
       }
     }
   },

@@ -7,8 +7,12 @@
     url = "github:EskelinenAntti/neovim-configuration";
     flake = false;
   };
+  inputs.zsh-prompt = {
+    url = "github:EskelinenAntti/zsh-prompt";
+    flake = false;
+  };
 
-  outputs = { nixpkgs, rex, home-manager, neovim-configuration, ... }: {
+  outputs = { nixpkgs, rex, home-manager, neovim-configuration, zsh-prompt, ... }: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       modules = [
         ./configuration.nix
@@ -16,7 +20,9 @@
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
-          home-manager.extraSpecialArgs = { inherit neovim-configuration; };
+          home-manager.extraSpecialArgs = {
+            inherit neovim-configuration zsh-prompt;
+          };
 
           home-manager.users.antti = {
             imports = [

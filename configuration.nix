@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 
 {
   imports = [ ./hardware-configuration.nix ];
@@ -32,6 +32,8 @@
 
   services.xserver.xkb.layout = "us";
 
+  programs.zsh.enable = true;
+
   systemd.sleep.settings.Sleep = {
     AllowSuspend = "no";
     AllowHibernation = "no";
@@ -42,6 +44,7 @@
     description = "Antti Eskelinen";
     extraGroups = [ "networkmanager" "wheel" ];
     linger = true;
+    shell = pkgs.zsh;
   };
 
   nixpkgs.config.allowUnfree = true;
