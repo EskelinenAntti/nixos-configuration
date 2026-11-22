@@ -3,6 +3,7 @@
 {
   home = {
     stateVersion = "26.05";
+    packages = [ pkgs.nodejs ];
     sessionVariables = {
       EDITOR = "nvim";
     };
