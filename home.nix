@@ -1,4 +1,4 @@
-{ config, pkgs, neovim-configuration, zsh-prompt, ... }:
+{ config, pkgs, codex, neovim-configuration, zsh-prompt, ... }:
 
 {
   home = {
@@ -12,7 +12,10 @@
   services.rex.tailscale.enable = true;
   programs.rex.sshGuard = false;
 
-  programs.codex.enable = true;
+  programs.codex = {
+    enable = true;
+    package = codex.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  };
   programs.gh.enable = true;
 
   programs.zsh = {
