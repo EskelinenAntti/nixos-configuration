@@ -8,6 +8,5 @@
 
   home.sessionVariables.EDITOR = "nvim";
 
-  # Keep this at the version used for the initial installation.
   home.stateVersion = "26.05";
 }

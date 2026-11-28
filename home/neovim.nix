@@ -3,7 +3,6 @@
 {
   programs.neovim = {
     enable = true;
-    # Only on Neovim's PATH, not in the shell.
     extraPackages = with pkgs; [
       bash-language-server
       clang-tools

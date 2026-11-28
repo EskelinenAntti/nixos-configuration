@@ -30,7 +30,6 @@
         modules = [ ./configuration.nix ];
       };
 
-      # `nix fmt` formats the hand-written files (not hardware-configuration.nix).
       formatter.x86_64-linux =
         let
           pkgs = nixpkgs.legacyPackages.x86_64-linux;
