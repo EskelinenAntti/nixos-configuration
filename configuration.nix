@@ -63,7 +63,7 @@
       inherit inputs;
       pkgsUnstable = import inputs.nixpkgs-unstable {
         system = pkgs.stdenv.hostPlatform.system;
-        config.allowUnfree = pkgs.config.allowUnfree;
+        config.allowUnfree = true;
       };
     };
     users.antti = ./home;
