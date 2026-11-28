@@ -43,7 +43,6 @@
     AllowHibernation = "no";
   };
 
-  # Required to use zsh as a login shell; configured in ./home/shell.nix.
   programs.zsh.enable = true;
 
   users.users.antti = {
