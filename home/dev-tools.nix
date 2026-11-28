@@ -1,9 +1,4 @@
-{
-  inputs,
-  pkgs,
-  pkgsUnstable,
-  ...
-}:
+{ inputs, pkgs, ... }:
 
 {
   imports = [ inputs.rex.homeManagerModules.default ];
@@ -18,10 +13,10 @@
 
   programs.codex = {
     enable = true;
-    package = pkgsUnstable.codex;
+    package = pkgs.unstable.codex;
   };
   programs.claude-code = {
     enable = true;
-    package = pkgsUnstable.claude-code;
+    package = pkgs.unstable.claude-code;
   };
 }

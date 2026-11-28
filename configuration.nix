@@ -59,17 +59,19 @@
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
-    extraSpecialArgs = {
-      inherit inputs;
-      pkgsUnstable = import inputs.nixpkgs-unstable {
-        system = pkgs.stdenv.hostPlatform.system;
-        config.allowUnfree = true;
-      };
-    };
+    extraSpecialArgs = { inherit inputs; };
     users.antti = ./home;
   };
 
   nixpkgs.config.allowUnfree = true;
+  nixpkgs.overlays = [
+    (final: prev: {
+      unstable = import inputs.nixpkgs-unstable {
+        inherit (final) config;
+        inherit (final.stdenv.hostPlatform) system;
+      };
+    })
+  ];
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
