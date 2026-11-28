@@ -30,14 +30,8 @@
         modules = [ ./configuration.nix ];
       };
 
-      formatter.x86_64-linux =
-        let
-          pkgs = nixpkgs.legacyPackages.x86_64-linux;
-        in
-        pkgs.writeShellApplication {
-          name = "fmt";
-          runtimeInputs = [ pkgs.nixfmt ];
-          text = "nixfmt flake.nix configuration.nix home/*.nix";
-        };
+      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree.override {
+        settings.excludes = [ "hardware-configuration.nix" ];
+      };
     };
 }
