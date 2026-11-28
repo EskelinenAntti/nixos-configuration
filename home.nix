@@ -1,4 +1,4 @@
-{ config, pkgs, nixpkgs-unstable, neovim-configuration, zsh-prompt, ... }:
+{ config, pkgs, pkgsUnstable, neovim-configuration, zsh-prompt, ... }:
 
 {
   home = {
@@ -15,7 +15,11 @@
 
   programs.codex = {
     enable = true;
-    package = nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.codex;
+    package = pkgsUnstable.codex;
+  };
+  programs.claude-code = {
+    enable = true;
+    package = pkgsUnstable.claude-code;
   };
   programs.gh.enable = true;
 

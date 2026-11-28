@@ -18,11 +18,15 @@
       modules = [
         ./configuration.nix
         home-manager.nixosModules.default
-        {
+        ({ pkgs, ... }: {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
           home-manager.extraSpecialArgs = {
-            inherit nixpkgs-unstable neovim-configuration zsh-prompt;
+            inherit neovim-configuration zsh-prompt;
+            pkgsUnstable = import nixpkgs-unstable {
+              system = pkgs.stdenv.hostPlatform.system;
+              config.allowUnfree = pkgs.config.allowUnfree;
+            };
           };
 
           home-manager.users.antti = {
@@ -31,7 +35,7 @@
               ./home.nix
             ];
           };
-        }
+        })
       ];
     };
   };
