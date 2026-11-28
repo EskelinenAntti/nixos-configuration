@@ -31,7 +31,7 @@
       };
 
       formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree.override {
-        settings.excludes = [ "hardware-configuration.nix" ];
+        settings.global.excludes = [ "hardware-configuration.nix" ];
       };
     };
 }
