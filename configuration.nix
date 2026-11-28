@@ -1,7 +1,15 @@
-{ lib, pkgs, ... }:
+{
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
-  imports = [ ./hardware-configuration.nix ];
+  imports = [
+    ./hardware-configuration.nix
+    inputs.home-manager.nixosModules.default
+  ];
 
   boot.loader = {
     systemd-boot.enable = true;
@@ -30,25 +38,50 @@
     ] (_: "fi_FI.UTF-8");
   };
 
-  services.xserver.xkb.layout = "us";
-
-  programs.zsh.enable = true;
-
   systemd.sleep.settings.Sleep = {
     AllowSuspend = "no";
     AllowHibernation = "no";
   };
 
+  # Required to use zsh as a login shell; configured in ./home/shell.nix.
+  programs.zsh.enable = true;
+
   users.users.antti = {
     isNormalUser = true;
     description = "Antti Eskelinen";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
     linger = true;
     shell = pkgs.zsh;
   };
 
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    extraSpecialArgs = {
+      inherit inputs;
+      pkgsUnstable = import inputs.nixpkgs-unstable {
+        system = pkgs.stdenv.hostPlatform.system;
+        config.allowUnfree = pkgs.config.allowUnfree;
+      };
+    };
+    users.antti = ./home;
+  };
+
   nixpkgs.config.allowUnfree = true;
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
+
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 30d";
+  };
+  nix.optimise.automatic = true;
 
   # Keep this at the version used for the initial installation.
   system.stateVersion = "26.05";
