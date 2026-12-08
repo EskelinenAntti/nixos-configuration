@@ -1,4 +1,5 @@
 {
+  config,
   inputs,
   lib,
   pkgs,
@@ -44,8 +45,10 @@
     AllowHibernation = "no";
   };
 
-  programs.zsh.enable = true;
-  environment.pathsToLink = [ "/share/zsh" ];
+  programs.zsh = {
+    enable = true;
+    enableGlobalCompInit = false;
+  };
 
   users.users.antti = {
     isNormalUser = true;
@@ -71,11 +74,11 @@
     group = "users";
     tailscale = {
       enable = true;
-      hostname = "nixos";
+      hostname = config.networking.hostName;
     };
   };
 
-  environment.sessionVariables.REX_SERVER = "unix:///run/rex/server.sock";
+  environment.sessionVariables.REX_SERVER = "unix://${config.services.rex.socketPath}";
 
   nixpkgs = {
     config.allowUnfree = true;

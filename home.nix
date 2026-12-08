@@ -1,42 +1,49 @@
 { inputs, pkgs, ... }:
 
 {
-  home.packages =
-    (with pkgs; [
-      neovim
-      lazygit
-      nodejs
-      go
-      cargo
-      rustc
-      gcc
-      ripgrep
-      fd
-      shellcheck
-      stylua
-      lua-language-server
-      gopls
-      ruby-lsp
-      bash-language-server
-      prettier
-      pyright
-      typescript-language-server
-      vscode-langservers-extracted
-      yaml-language-server
-      tailwindcss-language-server
-      metals
-      clang-tools
-    ])
-    ++ (with pkgs.unstable; [
-      claude-code
-      codex
-    ]);
+  home.packages = with pkgs; [
+    lazygit
+    nodejs
+    go
+    cargo
+    rustc
+    gcc
+    ripgrep
+    fd
+    shellcheck
+    stylua
+    lua-language-server
+    gopls
+    ruby-lsp
+    bash-language-server
+    prettier
+    pyright
+    typescript-language-server
+    vscode-langservers-extracted
+    yaml-language-server
+    tailwindcss-language-server
+    metals
+    clang-tools
+  ];
 
-  home.sessionVariables.EDITOR = "nvim";
-
-  home.file.".claude/CLAUDE.md".source = ./claude/CLAUDE.md;
+  programs.neovim = {
+    enable = true;
+    defaultEditor = true;
+    sideloadInitLua = true;
+  };
 
   xdg.configFile."nvim".source = inputs.neovim-configuration;
+
+  programs.claude-code = {
+    enable = true;
+    package = pkgs.unstable.claude-code;
+    context = ./claude/CLAUDE.md;
+  };
+
+  programs.codex = {
+    enable = true;
+    package = pkgs.unstable.codex;
+  };
 
   programs.git = {
     enable = true;
@@ -74,15 +81,13 @@
     history = {
       size = 50000;
       save = 50000;
-      share = true;
       ignoreAllDups = true;
-      ignoreSpace = true;
     };
     setOptions = [ "INTERACTIVE_COMMENTS" ];
+    localVariables.KEYTIMEOUT = 1;
     initContent = ''
       zstyle ':completion:*' menu select
       zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
-      KEYTIMEOUT=1
     '';
   };
 
