@@ -1,5 +1,42 @@
 {
   "nodes": {
+    "home-manager": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796054176,
+        "narHash": "sha256-x/SIRUpSU0EhjeubHPUexVVUCHiPXn2sgLF+W106x8M=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "8427ce843886296bcba163ed3c6ed4368a676362",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "ref": "release-26.05",
+        "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "neovim-configuration": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796753618,
+        "narHash": "sha256-83fNfECSlqhEO2T8YHpsaP9jWnjeY+YfoH0zpjD0Vpk=",
+        "owner": "EskelinenAntti",
+        "repo": "neovim-configuration",
+        "rev": "04377a36ed2383b64af6efa65e833565237b1902",
+        "type": "github"
+      },
+      "original": {
+        "owner": "EskelinenAntti",
+        "repo": "neovim-configuration",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1795745122,
@@ -51,6 +88,8 @@
     },
     "root": {
       "inputs": {
+        "home-manager": "home-manager",
+        "neovim-configuration": "neovim-configuration",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "rex": "rex"

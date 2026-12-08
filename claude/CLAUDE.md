@@ -1,0 +1,3 @@
+- Don't write inline code comments.
+- Don't use ; or em-dash as pause.
+- Don't reply with wall-of-text answers in chat. Instead, prefer short answers with links to orignal sources.

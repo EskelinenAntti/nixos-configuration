@@ -8,7 +8,7 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ./packages.nix
+    inputs.home-manager.nixosModules.home-manager
     inputs.rex.nixosModules.default
   ];
 
@@ -44,7 +44,8 @@
     AllowHibernation = "no";
   };
 
-  programs.fish.enable = true;
+  programs.zsh.enable = true;
+  environment.pathsToLink = [ "/share/zsh" ];
 
   users.users.antti = {
     isNormalUser = true;
@@ -53,7 +54,15 @@
       "networkmanager"
       "wheel"
     ];
-    shell = pkgs.fish;
+    shell = pkgs.zsh;
+  };
+
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    backupFileExtension = "backup";
+    extraSpecialArgs = { inherit inputs; };
+    users.antti = ./home.nix;
   };
 
   services.rex = {
