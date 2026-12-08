@@ -6,6 +6,9 @@
   ...
 }:
 
+let
+  user = "antti";
+in
 {
   imports = [
     ./hardware-configuration.nix
@@ -50,7 +53,7 @@
     enableGlobalCompInit = false;
   };
 
-  users.users.antti = {
+  users.users.${user} = {
     isNormalUser = true;
     description = "Antti Eskelinen";
     extraGroups = [
@@ -65,12 +68,12 @@
     useUserPackages = true;
     backupFileExtension = "backup";
     extraSpecialArgs = { inherit inputs; };
-    users.antti = ./home.nix;
+    users.${user} = ./home.nix;
   };
 
   services.rex = {
     enable = true;
-    user = "antti";
+    inherit user;
     group = "users";
     tailscale = {
       enable = true;
@@ -103,6 +106,7 @@
       options = "--delete-older-than 30d";
     };
     optimise.automatic = true;
+    channel.enable = false;
   };
 
   system.stateVersion = "26.05";

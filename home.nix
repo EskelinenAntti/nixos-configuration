@@ -2,35 +2,38 @@
 
 {
   home.packages = with pkgs; [
-    lazygit
     nodejs
     go
     cargo
     rustc
     gcc
-    ripgrep
-    fd
-    shellcheck
-    stylua
-    lua-language-server
-    gopls
-    ruby-lsp
-    bash-language-server
-    prettier
-    pyright
-    typescript-language-server
-    vscode-langservers-extracted
-    yaml-language-server
-    tailwindcss-language-server
-    metals
-    clang-tools
   ];
 
   programs.neovim = {
     enable = true;
     defaultEditor = true;
     sideloadInitLua = true;
+    extraPackages = with pkgs; [
+      shellcheck
+      stylua
+      lua-language-server
+      gopls
+      ruby-lsp
+      bash-language-server
+      prettier
+      pyright
+      typescript-language-server
+      vscode-langservers-extracted
+      yaml-language-server
+      tailwindcss-language-server
+      metals
+      clang-tools
+    ];
   };
+
+  programs.lazygit.enable = true;
+  programs.ripgrep.enable = true;
+  programs.fd.enable = true;
 
   xdg.configFile."nvim".source = inputs.neovim-configuration;
 
