@@ -4,9 +4,6 @@
   home.packages = with pkgs; [
     nodejs
     go
-    cargo
-    rustc
-    gcc
   ];
 
   programs.neovim = {
@@ -34,6 +31,7 @@
   programs.lazygit.enable = true;
   programs.ripgrep.enable = true;
   programs.fd.enable = true;
+  programs.fzf.enable = true;
 
   xdg.configFile."nvim".source = inputs.neovim-configuration;
 
