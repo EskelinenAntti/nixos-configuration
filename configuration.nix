@@ -91,6 +91,7 @@ in
           inherit (final) config;
           inherit (final.stdenv.hostPlatform) system;
         };
+        wrapNeovimUnstable = final.unstable.wrapNeovimUnstable;
       })
     ];
   };
