@@ -8,6 +8,7 @@
 
   programs.neovim = {
     enable = true;
+    package = pkgs.unstable.neovim-unwrapped;
     defaultEditor = true;
     sideloadInitLua = true;
     extraPackages = with pkgs; [
