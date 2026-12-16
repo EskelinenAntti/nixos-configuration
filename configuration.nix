@@ -83,18 +83,7 @@ in
 
   environment.sessionVariables.REX_SERVER = "unix://${config.services.rex.socketPath}";
 
-  nixpkgs = {
-    config.allowUnfree = true;
-    overlays = [
-      (final: _prev: {
-        unstable = import inputs.nixpkgs-unstable {
-          inherit (final) config;
-          inherit (final.stdenv.hostPlatform) system;
-        };
-        wrapNeovimUnstable = final.unstable.wrapNeovimUnstable;
-      })
-    ];
-  };
+  nixpkgs.config.allowUnfree = true;
 
   nix = {
     settings.experimental-features = [

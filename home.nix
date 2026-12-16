@@ -8,7 +8,6 @@
 
   programs.neovim = {
     enable = true;
-    package = pkgs.unstable.neovim-unwrapped;
     defaultEditor = true;
     sideloadInitLua = true;
     extraPackages = with pkgs; [
@@ -38,14 +37,10 @@
 
   programs.claude-code = {
     enable = true;
-    package = pkgs.unstable.claude-code;
     context = ./claude/CLAUDE.md;
   };
 
-  programs.codex = {
-    enable = true;
-    package = pkgs.unstable.codex;
-  };
+  programs.codex.enable = true;
 
   programs.git = {
     enable = true;
