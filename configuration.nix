@@ -1,5 +1,4 @@
 {
-  config,
   inputs,
   lib,
   pkgs,
@@ -13,7 +12,6 @@ in
   imports = [
     ./hardware-configuration.nix
     inputs.home-manager.nixosModules.home-manager
-    inputs.rex.nixosModules.default
   ];
 
   boot.loader = {
@@ -61,6 +59,7 @@ in
       "wheel"
     ];
     shell = pkgs.zsh;
+    linger = true;
   };
 
   home-manager = {
@@ -70,18 +69,6 @@ in
     extraSpecialArgs = { inherit inputs; };
     users.${user} = ./home.nix;
   };
-
-  services.rex = {
-    enable = true;
-    inherit user;
-    group = "users";
-    tailscale = {
-      enable = true;
-      hostname = config.networking.hostName;
-    };
-  };
-
-  environment.sessionVariables.REX_SERVER = "unix://${config.services.rex.socketPath}";
 
   nixpkgs.config.allowUnfree = true;
 

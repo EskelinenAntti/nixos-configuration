@@ -1,6 +1,8 @@
 { inputs, pkgs, ... }:
 
 {
+  imports = [ inputs.rex.homeManagerModules.default ];
+
   home.packages = with pkgs; [
     nodejs
     go
@@ -97,6 +99,16 @@
   };
 
   programs.starship.enable = true;
+
+  programs.rex.sshGuard = false;
+
+  services.rex = {
+    enable = true;
+    tailscale = {
+      enable = true;
+      hostname = "nixos";
+    };
+  };
 
   home.stateVersion = "26.05";
 }
