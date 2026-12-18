@@ -23,11 +23,11 @@
     "neovim-configuration": {
       "flake": false,
       "locked": {
-        "lastModified": 1797575609,
-        "narHash": "sha256-0Zgs1yutVmAWa2m66ToGKciQB8S3i+acvfHAxami/Eo=",
+        "lastModified": 1797628736,
+        "narHash": "sha256-LHkVtpqOD3jrehqGsh8eiq34iSS3a7gGaYTLkSZCC+0=",
         "owner": "EskelinenAntti",
         "repo": "neovim-configuration",
-        "rev": "a607f777b15b6072f59857acb9c6ac344c789eca",
+        "rev": "9e35bd07a075ed0b7b4af505118709af3fbe9e2f",
         "type": "github"
       },
       "original": {
