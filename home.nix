@@ -15,7 +15,7 @@
     extraPackages = with pkgs; [
       shellcheck
       stylua
-      lua-language-server
+      emmylua-ls
       gopls
       ruby-lsp
       bash-language-server
