@@ -35,8 +35,6 @@
   programs.fd.enable = true;
   programs.fzf.enable = true;
 
-  xdg.configFile."nvim".source = inputs.neovim-configuration;
-
   programs.claude-code = {
     enable = true;
     context = ./claude/CLAUDE.md;

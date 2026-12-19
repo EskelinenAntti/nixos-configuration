@@ -20,22 +20,6 @@
         "type": "github"
       }
     },
-    "neovim-configuration": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797681231,
-        "narHash": "sha256-sWDuCFjwB4lL0fFZOHo6TcqflNaVyf8EnzcTWoGTgPM=",
-        "owner": "EskelinenAntti",
-        "repo": "neovim-configuration",
-        "rev": "a7568743afeb1df0fcf57d6534fc3118b6f43ec3",
-        "type": "github"
-      },
-      "original": {
-        "owner": "EskelinenAntti",
-        "repo": "neovim-configuration",
-        "type": "github"
-      }
-    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1797333387,
@@ -72,7 +56,6 @@
     "root": {
       "inputs": {
         "home-manager": "home-manager",
-        "neovim-configuration": "neovim-configuration",
         "nixpkgs": "nixpkgs",
         "rex": "rex"
       }
