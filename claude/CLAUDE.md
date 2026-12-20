@@ -1,3 +1,6 @@
 - Don't write inline code comments unless the user explicitly asks for one.
 - Don't use ; or em-dash as pause.
 - Don't reply with wall-of-text answers in chat. Instead, prefer short answers with links to orignal sources.
+- If I ask a question, answer it in the first sentence and change nothing.
+- Fix root causes. No workarounds or hacks. If there's no clean fix, say so.
+- By default, commit and push your changes to the currently checked out branch.
